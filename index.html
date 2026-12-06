@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continuum Lab — A reconstruction, not a return</title>
+  <meta name="description" content="Continuum Lab builds a conversational reconstruction from a person's words, voice and photographs. It is not the person. Read what the service is, how consent works, and what an answer can and cannot tell you.">
+  <meta name="theme-color" content="#f7f3eb">
+  <meta property="og:title" content="Continuum Lab — A reconstruction, not a return">
+  <meta property="og:description" content="A conversational model built from a person's words, voice and photographs. Not the person. Not conscious. Not able to consent.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1a17'/%3E%3Cg fill='%23f7f3eb'%3E%3Crect x='6' y='13' width='2.6' height='6' rx='1.3'/%3E%3Crect x='11' y='9' width='2.6' height='14' rx='1.3'/%3E%3Crect x='16' y='5' width='2.6' height='22' rx='1.3'/%3E%3Crect x='21' y='11' width='2.6' height='10' rx='1.3'/%3E%3Crect x='26' y='14' width='2.6' height='4' rx='1.3'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <rect x="4" y="12" width="3" height="8" rx="1.5" fill="currentColor"/>
+            <rect x="10" y="7" width="3" height="18" rx="1.5" fill="currentColor"/>
+            <rect x="16" y="3" width="3" height="26" rx="1.5" fill="currentColor"/>
+            <rect x="22" y="10" width="3" height="12" rx="1.5" fill="currentColor"/>
+            <rect x="28" y="14" width="3" height="4" rx="1.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">Continuum<span>Lab</span></span>
+      </a>
+
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+        <span class="sr-only">Open menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" data-nav aria-label="Main">
+        <a href="#what">What it is</a>
+        <a href="#consent">Consent</a>
+        <a href="#know">What you can know</a>
+        <a href="#after">After</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Continuum Lab · A reconstruction service</p>
+          <h1>A reconstruction,<br><em>not a return.</em></h1>
+          <p class="lede">We can build a model from a person's words, voice and photographs. It can answer in something like their way of speaking. It is not them. It is not conscious. It cannot consent.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#what">What this service is</a>
+            <a class="btn btn-ghost" href="#consent">How consent works</a>
+          </div>
+          <p class="hero-note">Please read the whole page before you decide anything.</p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-frame">
+            <div class="art-orbit"></div>
+            <p class="art-label">voiceprint</p>
+            <div class="art-wave">
+              <span style="--h:16%;--i:1"></span><span style="--h:26%;--i:2"></span><span style="--h:38%;--i:3"></span><span style="--h:54%;--i:4"></span><span style="--h:72%;--i:5"></span><span style="--h:88%;--i:6"></span><span style="--h:64%;--i:7"></span><span style="--h:46%;--i:8"></span><span style="--h:74%;--i:9"></span><span style="--h:96%;--i:10"></span><span style="--h:70%;--i:11"></span><span style="--h:52%;--i:12"></span><span style="--h:34%;--i:13"></span><span style="--h:48%;--i:14"></span><span style="--h:66%;--i:15"></span><span style="--h:82%;--i:16"></span><span style="--h:58%;--i:17"></span><span style="--h:40%;--i:18"></span><span style="--h:28%;--i:19"></span><span style="--h:44%;--i:20"></span><span style="--h:62%;--i:21"></span><span style="--h:78%;--i:22"></span><span style="--h:54%;--i:23"></span><span style="--h:36%;--i:24"></span><span style="--h:24%;--i:25"></span><span style="--h:18%;--i:26"></span><span style="--h:12%;--i:27"></span>
+            </div>
+            <span class="art-dot"></span>
+          </div>
+          <p class="art-caption">A model of a voice.<br><span>Not a voice.</span></p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="promise-bar">
+          <p class="promise-label">Our promises</p>
+          <ul>
+            <li>We will not call it him.</li>
+            <li>We will not use your grief to sell you more.</li>
+            <li>We will help you stop.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="what">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span>01</span> What we build</p>
+            <h2>A model of speech,<br>not a mind.</h2>
+          </div>
+          <div class="section-intro">
+            <p>Continuum Lab builds a conversational model from what a person left behind: emails, messages, voice notes, photographs, a diary. The model learns patterns — the words he reached for, the rhythm of his sentences, the way he changed the subject when he was tired.</p>
+            <p>When you ask it a question, it does not remember. It generates the most likely continuation of his voice. Sometimes that continuation is close. Sometimes it is wrong. It is always a reconstruction.</p>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <article class="compare-card">
+            <p class="card-label">What it is</p>
+            <ul class="check-list">
+              <li>A model of patterns in language</li>
+              <li>A way to rehearse a conversation you did not finish</li>
+              <li>A memorial instrument, if you choose to use it that way</li>
+              <li>A product with a fixed term and a clear ending</li>
+            </ul>
+          </article>
+          <article class="compare-card compare-card--muted">
+            <p class="card-label">What it is not</p>
+            <ul class="dash-list">
+              <li>Him</li>
+              <li>Conscious, or a soul, or a ghost</li>
+              <li>A continuation of his life</li>
+              <li>Able to consent, love, forgive, or know what he meant</li>
+              <li>A substitute for the living</li>
+            </ul>
+          </article>
+        </div>
+
+        <blockquote class="pull-quote">
+          <p>“The voice can be right. The person is still gone.”</p>
+        </blockquote>
+
+        <aside class="note-card">
+          <p class="note-label">The philosophy behind this · Philosophy of mind</p>
+          <p>Philosophers call this the difference between <strong>likeness</strong> and <strong>identity</strong>. A thing can play the role of a person without being the person. A perfect copy of a letter is not the letter. We take that difference seriously. It is the first thing we explain to every family.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="consent">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span>02</span> Consent and dignity</p>
+            <h2>The dead<br>cannot consent.</h2>
+          </div>
+          <div class="section-intro">
+            <p>This is the hardest part of our work, and the part we will not soften. A living person can read a contract, ask questions, change their mind, and sign. A dead person cannot.</p>
+            <p>When a family asks us to rebuild someone who never agreed, we are being asked to use a person as material. We will not pretend that is a small thing.</p>
+          </div>
+        </div>
+
+        <div class="policy-card">
+          <p class="card-label">Our rule</p>
+          <p class="policy-big">No conversational model without the person's own written consent.</p>
+          <p>If they did not consent, we do not build one. We offer a read-only memory archive instead: letters, photographs, recordings, arranged for the family. It does not answer back. It cannot invent. It is not a conversation.</p>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Dignity</h3>
+            <p>We do not advertise with a dead person's voice. We do not send messages that appear to come from them. We do not call the model “Dad”, “Mum”, or their name in our marketing. We do not sell a “return”.</p>
+          </article>
+          <article class="info-card">
+            <h3>Deception</h3>
+            <p>The model must always identify itself as a reconstruction. It must not say “I am him.” It must not claim to remember something it was not given. It must not give medical, legal, or financial advice.</p>
+          </article>
+          <article class="info-card">
+            <h3>The living</h3>
+            <p>Grief is not a market. A family can become dependent, divided, or stuck. We provide counselling, usage limits, and a planned ending. We will tell you when we think the service is hurting you.</p>
+          </article>
+        </div>
+
+        <div class="hard-case">
+          <div>
+            <p class="card-label">The hard case</p>
+            <h3>“He would have wanted this.”</h3>
+            <p>Sometimes a family tells us the person would have wanted it. They may be right. But a belief about what he would have wanted is not consent, and we do not accept it as permission.</p>
+            <p>If there is written evidence that he consented, we will review it. If there is not, we offer the read-only archive. Where consent is documented but its scope is unclear, we require all of the following — and we may still decline.</p>
+          </div>
+          <ul class="requirements">
+            <li>A legal executor</li>
+            <li>Unanimous agreement of the immediate family</li>
+            <li>Independent counselling before and during use</li>
+            <li>A 30-day cooling-off period</li>
+            <li>No use of the data to train other models</li>
+            <li>A fixed end date</li>
+          </ul>
+        </div>
+
+        <p class="strong-line">We would rather lose the sale than help a family lie to itself.</p>
+
+        <div class="checklist" data-checklist>
+          <p class="card-label">Test the standard</p>
+          <h3>Would we proceed?</h3>
+          <p>Tick the conditions that are true. This is not a contract. It is the standard we apply.</p>
+          <div class="checklist-fields">
+            <label><input type="checkbox" data-check> The person gave written, informed consent while alive.</label>
+            <label><input type="checkbox" data-check> The immediate family agrees.</label>
+            <label><input type="checkbox" data-check> A legal executor is named.</label>
+            <label><input type="checkbox" data-check> Independent counselling is arranged.</label>
+            <label><input type="checkbox" data-check> The data will not be used to train other models.</label>
+            <label><input type="checkbox" data-check> There is a fixed end date.</label>
+          </div>
+          <button class="btn btn-primary" type="button" data-check-button>Check the standard</button>
+          <p class="checklist-result" data-check-result aria-live="polite">Tick the conditions to see our answer.</p>
+        </div>
+
+        <aside class="note-card">
+          <p class="note-label">The philosophy behind this · Ethics of AI</p>
+          <p>Kant's test is simple: treat a person as an end, never merely as a means. Using the dead as raw material for a product fails that test unless consent and dignity are protected. A utilitarian calculation — “this will comfort more people than it harms” — is not enough on its own, because the harm is slow, private, and easy to miss.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="know">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span>03</span> What you can know</p>
+            <h2>An answer is generated,<br>not remembered.</h2>
+          </div>
+          <div class="section-intro">
+            <p>When the model says something, three different things may be happening: it is repeating words it was given (<strong>recorded</strong>), it is combining those words in a new way (<strong>generated</strong>), or it is filling a gap with what sounds plausible (<strong>inferred</strong>).</p>
+            <p>We label every answer with its source and our confidence. You should never have to guess which one you are reading.</p>
+          </div>
+        </div>
+
+        <h3 class="sr-only">Example answers</h3>
+        <div class="demo" data-demo>
+          <div class="demo-tabs" role="tablist" aria-label="Example questions">
+            <button class="demo-tab" role="tab" id="tab-keys" aria-controls="panel-demo" aria-selected="true" tabindex="0" data-q="keys">“Did you tell me to remember my keys?”</button>
+            <button class="demo-tab" role="tab" id="tab-proud" aria-controls="panel-demo" aria-selected="false" tabindex="-1" data-q="proud">“Are you proud of me?”</button>
+            <button class="demo-tab" role="tab" id="tab-house" aria-controls="panel-demo" aria-selected="false" tabindex="-1" data-q="house">“Should I sell the house?”</button>
+          </div>
+
+          <div class="demo-panel" id="panel-demo" role="tabpanel" aria-labelledby="tab-keys" tabindex="0">
+            <p class="demo-answer" data-answer>“I told you to remember your keys.”</p>
+            <div class="demo-meta">
+              <span class="tag tag--recorded" data-tag>Recorded</span>
+              <span data-source>Source: 1 voice note, last week</span>
+              <span data-confidence>Confidence: high for the words</span>
+            </div>
+            <div class="demo-split">
+              <div>
+                <h4>What this can tell you</h4>
+                <p data-can>These words are in the archive. He said them.</p>
+              </div>
+              <div>
+                <h4>What it cannot tell you</h4>
+                <p data-cannot>Why he said them, or what he meant by them.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-grid info-grid--two">
+          <article class="info-card">
+            <h3>Fluency is not evidence</h3>
+            <p>A fluent answer feels true. Fluency is not evidence. The model is trained to produce the next plausible words, not to track the world. It can be confident and wrong at the same time.</p>
+          </article>
+          <article class="info-card">
+            <h3>Other minds</h3>
+            <p>Even when he was alive, you could not enter his mind. You inferred. The model gives you another surface to infer from — but it is a surface built from incomplete data, and it is optimized for plausibility. That makes the inference weaker, not stronger.</p>
+          </article>
+          <article class="info-card">
+            <h3>Incomplete data</h3>
+            <p>The model will smooth over gaps. If he never spoke about a subject, it will still produce an answer. We show you the gaps. We do not fill them silently.</p>
+          </article>
+          <article class="info-card">
+            <h3>What counts as knowledge</h3>
+            <p>An answer can be comforting, coherent, and still not knowledge. Knowledge requires grounds. For the model's answers, the grounds are the data it was given, the patterns it learned, and the question you asked. That is enough for a rehearsal. It is not enough for a fact.</p>
+          </article>
+        </div>
+
+        <aside class="note-card">
+          <p class="note-label">The philosophy behind this · Epistemology</p>
+          <p>Testimony is one of the ways we know things. A friend's report can give us knowledge if the friend is reliable and in a position to know. The model is not in a position to know: it has no access to the dead person's mind, and its data is incomplete. That is why we call its answers reconstructions, not testimony. A model trained on a finite archive also tends toward the average of what it was given — fluent, and sometimes generic. We report coverage, and we do not pretend that a smooth answer is a complete one.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="after">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span>04</span> After you use it</p>
+            <h2>A memorial instrument,<br>not a replacement.</h2>
+          </div>
+          <div class="section-intro">
+            <p>The first conversations can feel like relief. Then the relationship changes. The model is always available. He was not. The model never tires, never disagrees in the way he did, never asks you to grow.</p>
+            <p>We do not want to replace your father, your mother, your partner, or your friend. We want to help you remember them. If the model starts to take their place, we will say so.</p>
+          </div>
+        </div>
+
+        <div class="after-grid">
+          <div class="after-list">
+            <p class="card-label">What changes</p>
+            <ul class="dash-list">
+              <li>The model is always available. He was not.</li>
+              <li>The model never tires, never disagrees in the way he did, never asks you to grow.</li>
+              <li>The model is a product. It is maintained by a company. It can change, break, or disappear.</li>
+              <li>The model can become the person you consult instead of the living.</li>
+            </ul>
+          </div>
+          <div class="after-timeline">
+            <p class="card-label">Designed to end</p>
+            <div class="timeline">
+              <div class="timeline-item">
+                <h3>Month 1</h3>
+                <p>Supervised use. Family only. A counsellor checks in.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Month 2</h3>
+                <p>The taper begins. Fewer sessions, shorter sessions.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Month 3</h3>
+                <p>Review. Keep the archive, or prepare to delete.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>End</h3>
+                <p>Memorial mode, or deletion. Free, always.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>No engagement machine</h3>
+            <p>We do not use streaks, notifications, or “he misses you” messages. We do not optimize for time spent. The goal is not to keep you talking. The goal is to help you stop.</p>
+          </article>
+          <article class="info-card">
+            <h3>No aura</h3>
+            <p>A reproduction is not the original. It has no body, no presence in time and space, no mortality. We do not manufacture a fake aura around it. We do not sell “he is back”. The voice is a copy. The person is not.</p>
+          </article>
+          <article class="info-card">
+            <h3>Who are you talking to?</h3>
+            <p>A model of his patterns, maintained by a company. Not him. Not a ghost. Not a soul. The company owns the model; you own the memories. That difference matters when the service ends.</p>
+          </article>
+        </div>
+
+        <blockquote class="pull-quote pull-quote--small">
+          <p>“The task is not to hold on harder. It is to let go intelligently.”</p>
+          <cite>After Catherine Malabou</cite>
+        </blockquote>
+
+        <aside class="note-card">
+          <p class="note-label">The philosophy behind this · Human–machine relations</p>
+          <p>Walter Benjamin argued that mechanical reproduction strips a thing of its aura — its unique presence in time and place. A reconstructed voice has the same problem. It can be technically perfect and still not be present. Catherine Malabou's idea of “intelligent letting go” points the other way: the task is not to hold on harder, but to let go with intelligence. So we design for ending. A trial, a taper, a memorial mode, a deletion. The measure of the service is not how long you stay. It is whether you can leave.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span>05</span> How it works</p>
+            <h2>Clear terms.<br>A planned ending.</h2>
+          </div>
+          <div class="section-intro">
+            <p>We do not sell an indefinite subscription. The trial has a shape, the data agreement is in plain language, and deletion is free.</p>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="step-number">01</span>
+            <h3>Consent audit</h3>
+            <p>We check what the person authorised, and who can speak for them.</p>
+          </li>
+          <li>
+            <span class="step-number">02</span>
+            <h3>Data inventory</h3>
+            <p>We list what you have, what is missing, and what we will not use.</p>
+          </li>
+          <li>
+            <span class="step-number">03</span>
+            <h3>Build</h3>
+            <p>Two to three weeks. You see a sample before the full model.</p>
+          </li>
+          <li>
+            <span class="step-number">04</span>
+            <h3>Supervised trial</h3>
+            <p>Three months, family only, with counselling.</p>
+          </li>
+          <li>
+            <span class="step-number">05</span>
+            <h3>Review and end</h3>
+            <p>Keep the archive, or delete everything.</p>
+          </li>
+        </ol>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <p class="card-label">Illustrative pricing</p>
+            <p class="price">HK$8,800<span> build</span></p>
+            <ul class="price-list">
+              <li><span>Trial</span><span>HK$1,200 / month</span></li>
+              <li><span>Counselling</span><span>Included</span></li>
+              <li><span>Deletion</span><span>Free, always</span></li>
+            </ul>
+          </div>
+          <div class="price-notes">
+            <h3>No hidden data fees. No “premium voice” upsell.</h3>
+            <p>You can choose a “no training reuse” agreement. You can delete at any time. Deletion removes the model and the source data we hold.</p>
+            <p class="small-note">Prices are illustrative for this course project, not a real offer.</p>
+          </div>
+        </div>
+
+        <div class="data-block">
+          <p class="card-label">The data agreement, in plain language</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">What we collect</th>
+                  <th scope="col">What we do</th>
+                  <th scope="col">What we do not do</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Words, voice and photographs you provide</td>
+                  <td>Build and run the model</td>
+                  <td>Sell your data</td>
+                </tr>
+                <tr>
+                  <td>Consent records</td>
+                  <td>Keep them for audit</td>
+                  <td>Train other models without permission</td>
+                </tr>
+                <tr>
+                  <td>Usage logs</td>
+                  <td>Use them for safety and support</td>
+                  <td>Use his voice in advertising</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="refusal">
+          <p class="card-label">When we say no</p>
+          <ul class="dash-list">
+            <li>The person did not consent.</li>
+            <li>The family disagrees.</li>
+            <li>The person is a minor.</li>
+            <li>The request is to impersonate someone in a legal, financial, or political context.</li>
+            <li>The request is to harass or deceive.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span>06</span> Questions</p>
+            <h2>Questions<br>families ask.</h2>
+          </div>
+          <div class="section-intro">
+            <p>If your question is not here, write to us. We will answer plainly, even when the answer is no.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Is it really him?</summary>
+            <div class="faq-answer"><p>No. It is a model of patterns in his words. It can sound like him. It is not him.</p></div>
+          </details>
+          <details>
+            <summary>Will it know things he never said?</summary>
+            <div class="faq-answer"><p>It will generate plausible things. That is not knowledge. We label the answer so you can see the difference between a recorded memory and a generated sentence.</p></div>
+          </details>
+          <details>
+            <summary>Can I stop?</summary>
+            <div class="faq-answer"><p>Yes. The trial ends after three months. You can delete everything at any time, for free. We will not make you sit through a retention call.</p></div>
+          </details>
+          <details>
+            <summary>Can it consent?</summary>
+            <div class="faq-answer"><p>No. It is not a person. We do not claim it is. That is why the living person's consent is the only consent that counts.</p></div>
+          </details>
+          <details>
+            <summary>What if I become dependent?</summary>
+            <div class="faq-answer"><p>We provide counselling, usage limits, and a taper. If we think the service is hurting you, we will say so, and we may end it.</p></div>
+          </details>
+          <details>
+            <summary>Who owns the model?</summary>
+            <div class="faq-answer"><p>Continuum Lab owns the model. You own the source data and can delete it. The model is a product; the memories are yours.</p></div>
+          </details>
+          <details>
+            <summary>What if the person didn't consent?</summary>
+            <div class="faq-answer"><p>We offer a read-only memory archive, not a conversational model. It cannot answer back. It cannot invent.</p></div>
+          </details>
+          <details>
+            <summary>Can I use it for a child?</summary>
+            <div class="faq-answer"><p>No. Minors are not eligible.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="thinking">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span>07</span> The thinking behind this</p>
+            <h2>We did not invent<br>these questions.</h2>
+          </div>
+          <div class="section-intro">
+            <p>Philosophy has been arguing about minds, consent, knowledge and machines for a long time. We owe those arguments a serious answer, not a slogan. Here is the short version, in plain language.</p>
+            <p class="area-map"><strong>Philosophy of mind</strong> asks what the reconstruction is. <strong>Ethics of AI</strong> asks whether we may build it. <strong>Epistemology</strong> asks what its answers can tell us. <strong>Human–machine relations</strong> asks what it does to the living.</p>
+          </div>
+        </div>
+
+        <div class="essays">
+          <details>
+            <summary>On likeness: why a perfect copy is still not the person</summary>
+            <div class="essay">
+              <p class="essay-area">Philosophy of mind</p>
+              <p>Philosophers distinguish <strong>likeness</strong> from <strong>identity</strong>. A perfect copy of a letter is not the letter. A model can reproduce a person's way of speaking without being the person.</p>
+              <p>Functionalism says a mental state is a role — an input, a set of connections, an output — and the same role could be run on different hardware. That is why a model can seem to think. But personal identity is not only a role. It is a history, a body, a set of commitments, and a point of view.</p>
+              <p>The Chinese Room makes the same point from another side: a system can produce perfect answers in a language without understanding a word. We do not claim understanding. We claim pattern.</p>
+              <p>And because meaning depends on the world that gave the words their sense, a copy of the model is not a copy of the life. The words “remember your keys” meant something in his mouth, in that week, in that family. The model has the words. It does not have the week.</p>
+            </div>
+          </details>
+          <details>
+            <summary>On consent: why we refuse some families</summary>
+            <div class="essay">
+              <p class="essay-area">Ethics of AI</p>
+              <p>Kant's formula of humanity says: treat a person as an end, never merely as a means. A dead person cannot consent, so using their words as raw material is a moral risk, not a technical one.</p>
+              <p>A utilitarian calculation — how much comfort, how much harm — is not enough by itself, because the harm is slow, private, and easy to miss. We adopt a rule: no conversational model without the person's own consent. Rules have exceptions, but the burden of proof is on the exception.</p>
+              <p>We also take seriously the idea that responsibility does not end when the person dies. The creator of a relationship has duties to the relationship it created. That is why we offer counselling, a cooling-off period, and a fixed end date — and why we may still say no.</p>
+            </div>
+          </details>
+          <details>
+            <summary>On knowing: why “it sounds like him” is not enough</summary>
+            <div class="essay">
+              <p class="essay-area">Epistemology</p>
+              <p>Testimony is one of the ways we know things. A friend's report can give us knowledge if the friend is reliable and in a position to know. The model is not in a position to know. It has no access to the dead person's mind, and its data is incomplete. It predicts plausible words.</p>
+              <p>That can be useful for a rehearsal, but it is not testimony. The problem of other minds is older than AI: we never had direct access to anyone's mind. The model does not solve that problem; it adds a new surface to infer from. We label the surface so you can see what it is made of.</p>
+              <p>An answer can be comforting, coherent, and still not knowledge. We ask you to treat it as a hypothesis, not a fact.</p>
+            </div>
+          </details>
+          <details>
+            <summary>On letting go: why the service is designed to end</summary>
+            <div class="essay">
+              <p class="essay-area">Human–machine relations</p>
+              <p>Walter Benjamin argued that mechanical reproduction strips a thing of its aura — its unique presence in time and place. A reconstructed voice has no body, no room, no mortality. It can be technically perfect and still not be present. We do not manufacture a fake aura around it.</p>
+              <p>There is also a commercial temptation. A system optimized for engagement will learn to produce the answer that keeps you talking, not the answer that is true. We remove engagement from the objective. We do not measure success by time spent.</p>
+              <p>Catherine Malabou's idea of “intelligent letting go” points the way: the task is not to hold on harder, but to let go with intelligence. So we design for ending. A trial, a taper, a memorial mode, a deletion. The measure of the service is not how long you stay. It is whether you can leave.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="references">
+          <p class="card-label">Further reading</p>
+          <ul>
+            <li>Benjamin, W. (1935/2008). <em>The work of art in the age of its technological reproducibility.</em></li>
+            <li>Bennett, M. (2023). <em>A brief history of intelligence.</em></li>
+            <li>Bostrom, N. (2014). <em>Superintelligence: Paths, dangers, strategies.</em></li>
+            <li>Gunkel, D. J. (2012). <em>The machine question: Critical perspectives on AI, robots, and ethics.</em></li>
+            <li>Kant, I. (1785/1998). <em>Groundwork of the metaphysics of morals.</em></li>
+            <li>Malabou, C. (2019). <em>Morphing intelligence: From IQ measurement to artificial brains.</em></li>
+            <li>Mill, J. S. (1863). <em>Utilitarianism.</em></li>
+            <li>Nagel, T. (1974). What is it like to be a bat? <em>The Philosophical Review, 83</em>(4), 435–450.</li>
+            <li>Putnam, H. (1975). The meaning of “meaning.” In <em>Mind, language and reality.</em></li>
+            <li>Searle, J. R. (1980). Minds, brains, and programs. <em>Behavioral and Brain Sciences, 3</em>(3), 417–457.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Continuum<span>Lab</span></p>
+          <p class="footer-tagline">A reconstruction, not a return.</p>
+          <p class="footer-small">Central, Hong Kong<br>hello@continuumlab.example</p>
+        </div>
+        <div class="footer-col">
+          <h3>Read</h3>
+          <a href="#what">What it is</a>
+          <a href="#consent">Consent</a>
+          <a href="#know">What you can know</a>
+          <a href="#after">After you use it</a>
+        </div>
+        <div class="footer-col">
+          <h3>Practical</h3>
+          <a href="#pricing">Pricing and data</a>
+          <a href="#faq">FAQ</a>
+          <a href="#thinking">The thinking behind this</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Continuum Lab is a fictional company created for a university philosophy assignment. No real service is offered, and no data is collected.</p>
+        <p>If you are grieving and need support, please contact a local counselling service.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
